@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RAKIB PAPA KEY GENERATE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0b0f1a;color:#00eaff;font-family:monospace}
+.box{max-width:420px;margin:40px auto;border:2px solid #00eaff;
+border-radius:12px;padding:20px;box-shadow:0 0 20px #00eaff}
+select,button{width:100%;padding:12px;margin-top:10px;border-radius:8px}
+button{background:#00eaff;border:none;font-weight:bold}
+.log{background:#000;padding:10px;border-radius:8px;margin-top:10px}
+.key{border:2px dashed #00eaff;padding:10px;text-align:center;
+margin-top:10px;font-size:20px;display:none}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h3 style="text-align:center">RAKIB PAPA PREMIUM KEY</h3>
+
+<select id="server">
+  <option value="">Select Server</option>
+  <option value="server2">Server 2 (Generate)</option>
+</select>
+
+<button onclick="start()">VERIFY IDENTITY</button>
+
+<div class="log" id="log">[WAITING] Select server…</div>
+<div class="key" id="keyBox"></div>
+<button onclick="copyKey()" id="copyBtn" style="display:none">COPY CODE</button>
+</div>
+
+<script>
+const SHORTENER = "https://hosturl.info/TBJ9nR";
+
+function qs(name){
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+function rand(){
+  return Math.random().toString(36).substring(2,6).toUpperCase();
+}
+
+function start(){
+  if(document.getElementById("server").value !== "server2"){
+    alert("Select Server 2");
+    return;
+  }
+  document.getElementById("log").innerHTML =
+  "[REDIRECT] Verification required...";
+  setTimeout(()=>{
+    window.location.href = SHORTENER + "?redirect=" +
+    encodeURIComponent(location.origin + location.pathname + "?verified=1");
+  },1000);
+}
+
+if(qs("verified")==="1"){
+  const log=document.getElementById("log");
+  log.innerHTML="[SUCCESS] Verification complete<br>Generating key…";
+  setTimeout(()=>{
+    const key=`RAKIB-PAPA-12H-${rand()}`;
+    document.getElementById("keyBox").style.display="block";
+    document.getElementById("keyBox").innerText=key;
+    document.getElementById("copyBtn").style.display="block";
+    log.innerHTML+="<br>Key generated.";
+  },1500);
+}
+
+function copyKey(){
+  navigator.clipboard.writeText(
+    document.getElementById("keyBox").innerText
+  );
+  alert("Key Copied");
+}
+</script>
+
+</body>
+</html>
